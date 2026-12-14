@@ -3,6 +3,7 @@
 from src.decoder import decode_command
 from src.encoder import COMMAND_SIZE
 from src.memory import Memory
+from src.memory import WORD_MASK
 
 
 class Interpreter:
@@ -47,5 +48,11 @@ class Interpreter:
             addr = self.memory.read_word(f["c"]) + f["d"]
             value = self.memory.read_word(f["b"])
             self.memory.write_word(addr, value)
+        elif op == "SHL":
+            addr = self.memory.read_word(f["b"]) + f["e"]
+            left = self.memory.read_word(addr)
+            shift = self.memory.read_word(f["c"]) & 15
+            value = (left << shift) & WORD_MASK
+            self.memory.write_word(f["d"], value)
         else:
             raise NotImplementedError(op)

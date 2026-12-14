@@ -28,7 +28,7 @@ src/assembler.py — read_csv, parse_command, build_ir, format_ir, assemble
 src/encoder.py — encode_command, encode_program
 src/decoder.py — decode_command, decode_program
 src/memory.py — Memory
-src/interpreter.py — Interpreter
+src/interpreter.py — Interpreter (LOAD, READ, WRITE, SHL)
 src/cli.py — сборка программы
 src/runner.py — исполнение программы
 
