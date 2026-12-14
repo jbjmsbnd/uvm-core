@@ -3,7 +3,7 @@
 import csv
 from src.ir import Command, OPS
 
-HEADER = ("op", "a", "b", "c", "d")
+HEADER = ("op", "a", "b", "c", "d", "e")
 
 
 def read_csv(path):

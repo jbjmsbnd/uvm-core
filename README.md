@@ -6,29 +6,32 @@
 
 УВМ с объединённой памятью команд и данных.
 Команды: LOAD, READ, WRITE, SHL.
+Размер команды — 6 байт.
 
 ## Язык ассемблера
 
-CSV с заголовком `op,a,b,c,d`.
+CSV с заголовком `op,a,b,c,d,e`.
 Одна строка — одна команда. Пустые поля не используются.
 Мнемоника нечувствительна к регистру.
 
-## Поля команд:
-LOAD: op,a,b
-READ: op,a,b,c
-WRITE: op,a,b,c
-SHL: op,a,b,c,d
+## Поля команд
+
+LOAD: op,a,b,c
+READ: op,a,b,c,d
+WRITE: op,a,b,c,d
+SHL: op,a,b,c,d,e
 
 ## Функции и настройки
 
 src/ir.py — Command, OPS
 src/assembler.py — read_csv, parse_command, build_ir, format_ir, assemble
+src/encoder.py — encode_command, encode_program
 src/cli.py — build_parser, main
 
 Аргументы CLI:
 src — путь к CSV
 dst — путь к бинарному файлу
---test — печать IR
+--test — печать IR и байтов
 
 ## Команды
 
