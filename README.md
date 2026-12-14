@@ -51,3 +51,4 @@ ruff check src tests --select E501
 radon cc src tests -s -a
 run.bat -m src.cli examples\spec.csv out.bin --test
 run.bat -m src.runner copy.bin dump.csv --start 0 --end 20
+run.bat -m examples.vec

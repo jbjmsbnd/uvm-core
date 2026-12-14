@@ -13,9 +13,10 @@ class Interpreter:
         self.memory = memory
         self.pc = 0
 
-    def load_program(self, blob):
-        """Загрузить байты программы в память с адреса 0."""
-        self.memory.load_program(blob, 0)
+    def load_program(self, blob, start=0):
+        """Загрузить байты программы по адресу start."""
+        self.memory.load_program(blob, start)
+        self.pc = start
 
     def step(self):
         """Выполнить одну команду, вернуть False в конце."""
